@@ -11,7 +11,7 @@ export type ServiceItem = {
 
 export type Step = { num: string; title: string; time: string; description: string };
 export type Offer = { num: string; title: string; description: string; ideal: string; featured?: boolean };
-export type Testimonial = { brand: string; quote: string; name: string; role: string };
+export type Testimonial = { brand: string; logo?: string; quote: string };
 export type Project = { tag: string; title: string; description: string; status: string };
 export type FooterLink = { label: string; href: string; chip?: string };
 export type NavItem = FooterLink;
@@ -200,17 +200,16 @@ const offers = {
 const testimonials = {
   eyebrow: "O que nossos clientes dizem",
   featured: {
+    logo: "/logos/alignerr-logo.svg",
     quote: "As contribuições do time foram decisivas para o sucesso dos nossos projetos. São engenheiros excepcionais, e queremos continuar a parceria e ampliar a colaboração.",
-    name: "Gabriel Fernando Santos",
-    role: "Head of Platform",
   },
   items: [
-    { brand: "axiadigitalsolutions.com.br", quote: "A parceria mudou o jogo para o nosso time de engenharia. Os desenvolvedores se integraram sem atrito e contribuíram de forma relevante desde o primeiro dia.", name: "Mateus Santos", role: "Diretor de Engenharia" },
-    { brand: "hobbo.ai", quote: "O diferencial é a capacidade de escalar times com talento sob medida, entendendo o nosso negócio e se adaptando rápido às mudanças de roadmap.", name: "Jane Silva", role: "CDO" },
-    { brand: "devforge.com", quote: "Recomendamos fortemente o time inteiro — do comercial ao técnico — para empresas que buscam um parceiro sólido, confiável e altamente qualificado.", name: "Sara Miller", role: "CTO" },
-    { brand: "scaleup.com.br", quote: "Saímos de um MVP frágil para um produto operando com clientes reais em semanas, sem perder o que já tinha sido validado.", name: "Ann", role: "Diretor" },
+    { brand: "hobbo.ai", logo: "/logos/hobbo-ai.png", quote: "O diferencial é a capacidade de escalar times com talento sob medida, entendendo o nosso negócio e se adaptando rápido às mudanças de roadmap." },
+    { brand: "alignerr.com", logo: "/logos/alignerr2.png", quote: "Engenheiros de alta qualidade com expertise em AI" },
+    { brand: "devforge.com", logo: "/logos/devforge-logo.png", quote: "Recomendamos fortemente o time inteiro — do comercial ao técnico — para empresas que buscam um parceiro sólido, confiável e altamente qualificado." },
+    { brand: "scaleup.com.br", logo: "/logos/scale-up.png", quote: "Saímos de um MVP frágil para um produto operando com clientes reais em semanas, sem perder o que já tinha sido validado." },
   ] satisfies Testimonial[],
-  disclaimer: "* Depoimentos ilustrativos — substituir por citações reais autorizadas.",
+  disclaimer: "* Envie um testimonial para a Trotta.",
 };
 
 const expertise = {
@@ -294,7 +293,7 @@ const contactSection = {
 };
 
 // ---------------------------------------------------------------------------
-// Página /servicos — versão expandida dos serviços (modelo: codeminer42.com/services)
+// Página /servicos — versão expandida dos serviços
 // ---------------------------------------------------------------------------
 export type ServiceDetail = {
   slug: string;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { Eyebrow, Reveal, Section } from "@/ui/components";
 import type { Testimonial } from "@/app/resources/content";
 import styles from "./Testimonials.module.scss";
@@ -8,7 +9,7 @@ import styles from "./Testimonials.module.scss";
 type TestimonialsProps = {
   testimonials: {
     eyebrow: string;
-    featured: { quote: string; name: string; role: string };
+    featured: { logo?: string; quote: string };
     items: Testimonial[];
     disclaimer?: string;
   };
@@ -21,29 +22,23 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
   return (
     <Section id="depoimentos" tone="dark-soft">
       <Eyebrow>{testimonials.eyebrow}</Eyebrow>
+      {testimonials.featured.logo && (
+        <Reveal className={styles.featuredLogo}>
+          <Image src={testimonials.featured.logo} alt="Logo" width={120} height={40} />
+        </Reveal>
+      )}
       <Reveal as="blockquote" className={styles.big}>
         &ldquo;{testimonials.featured.quote}&rdquo;
-      </Reveal>
-      <Reveal className={styles.author}>
-        <span className={styles.avatar} />
-        <span>
-          <b>{testimonials.featured.name}</b>, {testimonials.featured.role}
-        </span>
       </Reveal>
 
       <div className={styles.rail} ref={rail}>
         {testimonials.items.map((t) => (
           <article key={t.brand} className={`${styles.card} card cut`}>
-            <div className={styles.brand}>{t.brand}</div>
-            <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-            <div className={styles.author}>
-              <span className={styles.avatar} />
-              <div>
-                <b>{t.name}</b>
-                <br />
-                <span className={styles.role}>{t.role}</span>
-              </div>
+            <div className={styles.brand}>
+              {t.logo && <Image src={t.logo} alt={t.brand} width={28} height={28} className={styles.logo} />}
+              {t.brand}
             </div>
+            <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
           </article>
         ))}
       </div>

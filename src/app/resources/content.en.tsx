@@ -201,15 +201,14 @@ const offers = {
 const testimonials = {
   eyebrow: "What our clients say",
   featured: {
+    logo: "/logos/alignerr-logo.svg",
     quote: "The team's contributions were decisive to the success of our projects. They are exceptional engineers, and we look forward to continuing and expanding the partnership.",
-    name: "Gabriel Fernando Santos",
-    role: "Head of Platform",
   },
   items: [
-    { brand: "axiadigitalsolutions.com.br", quote: "The partnership was a game changer for our engineering team. The developers integrated seamlessly and made meaningful contributions from day one.", name: "Mateus Santos", role: "Director of Engineering" },
-    { brand: "hobbo.ai", quote: "The differentiator is the ability to scale teams with tailored talent, understanding our business and adapting quickly to roadmap changes.", name: "Jane Silva", role: "CDO" },
-    { brand: "devforge.com", quote: "We strongly recommend the entire team — from sales to engineering — for companies seeking a solid, reliable, and highly qualified partner.", name: "Sara Miller", role: "CTO" },
-    { brand: "scaleup.com.br", quote: "We went from a fragile MVP to a product operating with real customers in weeks, without losing what had already been validated.", name: "Ann", role: "Director" },
+    { brand: "hobbo.ai", logo: "/logos/hobbo-ai.png", quote: "The differentiator is the ability to scale teams with tailored talent, understanding our business and adapting quickly to roadmap changes." },
+    { brand: "alignerr.com", logo: "/logos/alignerr2.png", quote: "High-skilled engineers with AI expertise." },
+    { brand: "devforge.com", logo: "/logos/devforge-logo.png", quote: "We strongly recommend the entire team — from sales to engineering — for companies seeking a solid, reliable, and highly qualified partner." },
+    { brand: "scaleup.com.br", logo: "/logos/scale-up.png", quote: "We went from a fragile MVP to a product operating with real customers in weeks, without losing what had already been validated." },
   ] satisfies Testimonial[],
   disclaimer: "* Illustrative testimonials — to be replaced with authorized real quotes.",
 };
